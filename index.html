@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Didi 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #111;
+      color: #fff;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      overflow-x: hidden;
+    }
+    h1 {
+      font-size: 3rem;
+      margin-top: 50px;
+      animation: bounce 2s infinite;
+      text-shadow: 2px 2px 15px rgba(255,255,255,0.7);
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      animation: floatUp 10s infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Cake */
+    .cake {
+      margin: 50px auto;
+      width: 200px;
+      height: 120px;
+      background: #ff6b6b;
+      border-radius: 10px;
+      position: relative;
+    }
+    .candle {
+      width: 10px;
+      height: 40px;
+      background: #fff;
+      position: absolute;
+      top: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .flame {
+      width: 15px;
+      height: 15px;
+      background: gold;
+      border-radius: 50%;
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: flicker 0.3s infinite alternate;
+    }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); opacity: 1; }
+      to { transform: translateX(-50%) scale(1.2); opacity: 0.7; }
+    }
+
+    /* Typewriter effect */
+    .typewriter {
+      margin: 30px auto;
+      font-size: 1.5rem;
+      border-right: 2px solid #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 5s steps(50) 1s forwards, blink 0.7s infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Wishes */
+    .wishes {
+      margin: 40px auto;
+      max-width: 700px;
+    }
+    .wishes p {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: slideUp 1s forwards;
+    }
+    .wishes p:nth-child(1){ animation-delay: 6s; }
+    .wishes p:nth-child(2){ animation-delay: 7s; }
+    .wishes p:nth-child(3){ animation-delay: 8s; }
+    .wishes p:nth-child(4){ animation-delay: 9s; }
+    .wishes p:nth-child(5){ animation-delay: 10s; }
+    .wishes p:nth-child(6){ animation-delay: 11s; }
+    .wishes p:nth-child(7){ animation-delay: 12s; }
+    .wishes p:nth-child(8){ animation-delay: 13s; }
+    .wishes p:nth-child(9){ animation-delay: 14s; }
+    .wishes p:nth-child(10){ animation-delay: 15s; }
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Fireworks */
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+    }
+    .final {
+      font-size: 2rem;
+      margin-top: 30px;
+      opacity: 0;
+      animation: fadeIn 2s forwards 16s;
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<audio id="bg-music" autoplay loop muted>
+  <source src="happy-birthday-314197.mp3">
+</audio>
+  <!-- Confetti + Fireworks -->
+  <canvas id="canvas"></canvas>
+
+  <!-- Intro -->
+  <h1>🎉 Happy Birthday Didi 🎂</h1>
+
+  <!-- Cake -->
+  <div class="cake">
+    <div class="candle"></div>
+    <div class="flame"></div>
+  </div>
+
+  <!-- Typewriter Message -->
+  <div class="typewriter">
+    💖 To my sister, you are my light, you are my teacher ,you are my  my guide & my forever friend! 💖
+  </div>
+
+  <!-- Wishes -->
+  <div class="wishes">
+    <p>🌸 May your day be filled with love, laughter, and joy.</p>
+    <p>🎂 May your smile shine brighter than the candles on your cake.</p>
+    <p>💝 You are my inspiration and my best friend forever.</p>
+    <p>✨ May every moment of your life sparkle with happiness.</p>
+    <p>🎁 May your dreams take you to beautiful places this year.</p>
+    <p>💖 Thank you for being my sister and my hero.</p>
+    <p>🌟 May success and love follow you everywhere.</p>
+    <p>🎀 I’m lucky to have you as my sister.</p>
+    <p>💞 Stay blessed and amazing forever, Didi!</p>
+  </div>
+
+  <!-- Final Surprise -->
+  <div class="final">🎆 Love you always 💖 🎆</div>
+
+  <script>
+    // Balloons
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.background = 
+        `radial-gradient(circle at 30% 30%, #fff, hsl(${Math.random()*360},70%,60%))`;
+      balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 10000);
+    }
+    setInterval(createBalloon, 1000);
+
+    // Fireworks
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const particles = [];
+
+    function random(min,max){ return Math.random()*(max-min)+min; }
+
+    function createFirework(x,y){
+      const count = 100;
+      for(let i=0;i<count;i++){
+        particles.push({
+          x, y,
+          angle: Math.random()*2*Math.PI,
+          speed: random(1,6),
+          radius: random(2,4),
+          alpha: 1
+        });
+      }
+    }
+
+    function animateFireworks(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(let i=0;i<particles.length;i++){
+        const p = particles[i];
+        p.x += Math.cos(p.angle)*p.speed;
+        p.y += Math.sin(p.angle)*p.speed;
+        p.alpha -= 0.01;
+        ctx.fillStyle = `rgba(255,${Math.floor(Math.random()*255)},${Math.floor(Math.random()*255)},${p.alpha})`;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fill();
+      }
+      requestAnimationFrame(animateFireworks);
+    }
+    animateFireworks();
+
+    setInterval(()=>{
+      createFirework(random(100,canvas.width-100),random(100,canvas.height-100));
+    },2000);
+ 
+  // Unmute music on first user interaction
+  document.body.addEventListener("click", () => {
+    const music = document.getElementById("bg-music");
+    music.muted = false;
+    music.play();
+  }, { once: true });
+
+  </script>
+</body>
+</html>
